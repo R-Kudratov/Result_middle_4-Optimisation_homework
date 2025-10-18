@@ -1,19 +1,19 @@
+import { lazy } from 'react'
 import { Routes, Route } from 'react-router-dom'
 import { Layout, PrivateRoute } from './components'
-import {
-  Characters,
-  CharacterDetail,
-  Episodes,
-  EpisodeDetail,
-  Home,
-  Login,
-  Logout,
-  Locations,
-  LocationDetail,
-  NotFound,
-} from './pages'
 import { UserProvider } from './context/UserProvider'
 import './App.css'
+
+const Characters = lazy(() => import('./pages/Characters'))
+const CharacterDetail = lazy(() => import('./pages/CharacterDetail'))
+const Episodes = lazy(() => import('./pages/Episodes'))
+const EpisodeDetail = lazy(() => import('./pages/EpisodeDetail'))
+const Home = lazy(() => import('./pages/Home'))
+const Login = lazy(() => import('./pages/Login'))
+const Logout = lazy(() => import('./pages/Logout'))
+const Locations = lazy(() => import('./pages/Locations'))
+const LocationDetail = lazy(() => import('./pages/LocationDetail'))
+const NotFound = lazy(() => import('./pages/NotFound'))
 
 export const App = () => {
   return (

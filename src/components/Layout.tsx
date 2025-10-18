@@ -1,3 +1,5 @@
+import { Suspense } from 'react'
+import { Loader } from './Loader'
 import { NavLink, Outlet } from 'react-router-dom'
 import { UserStatus } from './UserStatus'
 
@@ -27,7 +29,9 @@ export const Layout = () => {
         </div>
       </nav>
       <main className='w-full mt-15'>
-        <Outlet />
+        <Suspense fallback={<Loader />}>
+          <Outlet />
+        </Suspense>
       </main>
     </div>
   )
