@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
 
 export const useFetch = <T>(url: string): [T, boolean] => {
-  const [data, setData] = useState<T>([] as T)
-  const [isLoading, setIsLoading] = useState(false)
+  const [allData, setAllData] = useState<T>([] as T)
+  const [isLoading, setIsLoading] = useState(true)
 
   useEffect(() => {
     if (!url) return
@@ -18,12 +18,14 @@ export const useFetch = <T>(url: string): [T, boolean] => {
         if (!response.ok) {
           throw new Error('Ошибка запроса')
         }
-        const result = (await response.json()) as T
-        setData(result)
+        const result = await response.json()
+        setAllData(result)
       } catch (error) {
         if (signal.aborted) return
-        console.log(error)
-        setData([] as T)
+        setAllData([] as T)
+        throw new Error(
+          error instanceof Error ? error.message : 'Ошибка получения данных'
+        )
       } finally {
         if (!signal.aborted) setIsLoading(false)
       }
@@ -32,11 +34,9 @@ export const useFetch = <T>(url: string): [T, boolean] => {
     fetchData()
 
     return () => {
-      setData([] as T)
-      setIsLoading(false)
       controller.abort()
     }
   }, [url])
 
-  return [data, isLoading]
+  return [allData, isLoading]
 }
