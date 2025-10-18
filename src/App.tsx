@@ -1,6 +1,7 @@
 import { lazy } from 'react'
 import { Routes, Route } from 'react-router-dom'
 import { Layout, PrivateRoute } from './components'
+import { ErrorBoundary } from './utils/ErrorBoundary'
 import { UserProvider } from './context/UserProvider'
 import './App.css'
 
@@ -20,19 +21,68 @@ export const App = () => {
     <UserProvider>
       <Routes>
         <Route path='/' element={<Layout />}>
-          <Route index element={<Home />} />
+          <Route
+            index
+            element={
+              <ErrorBoundary>
+                <Home />
+              </ErrorBoundary>
+            }
+          />
           <Route element={<PrivateRoute />}>
             <Route path='/characters'>
-              <Route index element={<Characters />} />
-              <Route path=':id' element={<CharacterDetail />} />
+              <Route
+                index
+                element={
+                  <ErrorBoundary>
+                    <Characters />
+                  </ErrorBoundary>
+                }
+              />
+              <Route
+                path=':id'
+                element={
+                  <ErrorBoundary>
+                    <CharacterDetail />
+                  </ErrorBoundary>
+                }
+              />
             </Route>
             <Route path='/episodes'>
-              <Route index element={<Episodes />} />
-              <Route path=':id' element={<EpisodeDetail />} />
+              <Route
+                index
+                element={
+                  <ErrorBoundary>
+                    <Episodes />
+                  </ErrorBoundary>
+                }
+              />
+              <Route
+                path=':id'
+                element={
+                  <ErrorBoundary>
+                    <EpisodeDetail />
+                  </ErrorBoundary>
+                }
+              />
             </Route>
             <Route path='/locations'>
-              <Route index element={<Locations />} />
-              <Route path=':id' element={<LocationDetail />} />
+              <Route
+                index
+                element={
+                  <ErrorBoundary>
+                    <Locations />
+                  </ErrorBoundary>
+                }
+              />
+              <Route
+                path=':id'
+                element={
+                  <ErrorBoundary>
+                    <LocationDetail />
+                  </ErrorBoundary>
+                }
+              />
             </Route>
           </Route>
         </Route>
