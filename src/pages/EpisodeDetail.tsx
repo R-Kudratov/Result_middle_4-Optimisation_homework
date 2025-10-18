@@ -4,7 +4,7 @@ import { BackButton, Loader } from '../components'
 import { DetailTextCardLayout } from './components/DetailTextCardLayout'
 import type { Episode } from '../types'
 
-export const EpisodeDetail = () => {
+const EpisodeDetail = () => {
   const { id } = useParams<{ id: string }>()
   const [episodeList, isLoading] = useFetch<Episode[]>('/data/episode.json')
 
@@ -26,3 +26,5 @@ export const EpisodeDetail = () => {
     </div>
   )
 }
+
+export default EpisodeDetail

@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { useUser } from '../hooks/useUser'
 
-export const Login = () => {
+const Login = () => {
   const user = useUser()
   const navigate = useNavigate()
   const location = useLocation()
@@ -49,3 +49,5 @@ export const Login = () => {
     </div>
   )
 }
+
+export default Login

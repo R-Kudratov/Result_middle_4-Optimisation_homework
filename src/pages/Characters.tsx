@@ -2,7 +2,7 @@ import { CharacterCardLayout, Loader } from '../components'
 import { useFetch } from '../hooks/useFetch'
 import type { Character } from '../types'
 
-export const Characters = () => {
+const Characters = () => {
   const [data, isLoading] = useFetch<Character[]>('/data/characters.json')
 
   if (isLoading) {
@@ -17,3 +17,5 @@ export const Characters = () => {
     </div>
   )
 }
+
+export default Characters

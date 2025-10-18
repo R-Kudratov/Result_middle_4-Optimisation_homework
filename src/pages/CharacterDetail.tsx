@@ -3,7 +3,7 @@ import { useFetch } from '../hooks/useFetch'
 import { BackButton, Loader } from '../components'
 import type { Character } from '../types'
 
-export const CharacterDetail = () => {
+const CharacterDetail = () => {
   const { id } = useParams<{ id: string }>()
   const [characterList, isLoading] = useFetch<Character[]>('/data/characters.json')
 
@@ -52,3 +52,5 @@ export const CharacterDetail = () => {
     </div>
   )
 }
+
+export default CharacterDetail

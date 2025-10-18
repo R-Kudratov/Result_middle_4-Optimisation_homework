@@ -2,7 +2,7 @@ import { LocationCardLayout, Loader } from '../components'
 import { useFetch } from '../hooks/useFetch'
 import type { Location } from '../types'
 
-export const Locations = () => {
+const Locations = () => {
   const [data, isLoading] = useFetch<Location[]>('/data/location.json')
 
   if (isLoading) {
@@ -17,3 +17,5 @@ export const Locations = () => {
     </div>
   )
 }
+
+export default Locations

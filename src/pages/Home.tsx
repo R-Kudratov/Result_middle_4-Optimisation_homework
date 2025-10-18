@@ -1,6 +1,6 @@
 import Logo from '/images/Rick-And-Morty-Logo.png'
 
-export const Home = () => {
+const Home = () => {
   return (
     <div className='flex flex-col items-center gap-5'>
       <img src={Logo} alt='Rick and Morty logo' className='w-120' />
@@ -11,3 +11,5 @@ export const Home = () => {
     </div>
   )
 }
+
+export default Home

@@ -4,7 +4,7 @@ import { BackButton, Loader } from '../components'
 import { DetailTextCardLayout } from './components/DetailTextCardLayout'
 import type { Location } from '../types'
 
-export const LocationDetail = () => {
+const LocationDetail = () => {
   const { id } = useParams<{ id: string }>()
   const [locationList, isLoading] = useFetch<Location[]>('/data/location.json')
 
@@ -26,3 +26,5 @@ export const LocationDetail = () => {
     </div>
   )
 }
+
+export default LocationDetail

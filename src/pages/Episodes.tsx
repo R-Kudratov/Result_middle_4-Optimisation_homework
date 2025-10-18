@@ -2,7 +2,7 @@ import { EpisodeCardLayout, Loader } from '../components'
 import { useFetch } from '../hooks/useFetch'
 import type { Episode } from '../types'
 
-export const Episodes = () => {
+const Episodes = () => {
   const [data, isLoading] = useFetch<Episode[]>('/data/episode.json')
 
   if (isLoading) {
@@ -17,3 +17,5 @@ export const Episodes = () => {
     </div>
   )
 }
+
+export default Episodes
