@@ -1,5 +1,6 @@
 export * from './BackButton'
 export * from './cards'
+export * from './ErrorLayout'
 export * from './Layout'
 export * from './Loader'
 export * from './PrivateRoute'
