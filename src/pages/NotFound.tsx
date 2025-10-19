@@ -1,7 +1,7 @@
 import { BackButton } from '../components'
 import NotFoundImage from '/images/404.png'
 
-export const NotFound = () => {
+const NotFound = () => {
   return (
     <div className='text-center'>
       <img src={NotFoundImage} alt='404' className='w-120 mx-auto' />
@@ -16,3 +16,5 @@ export const NotFound = () => {
     </div>
   )
 }
+
+export default NotFound

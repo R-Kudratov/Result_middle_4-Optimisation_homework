@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useUser } from '../hooks/useUser'
 
-export const Logout = () => {
+const Logout = () => {
   const user = useUser()
   const navigate = useNavigate()
 
@@ -14,3 +14,5 @@ export const Logout = () => {
 
   return null
 }
+
+export default Logout
