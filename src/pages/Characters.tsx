@@ -1,19 +1,31 @@
 import { CharacterCardLayout, Loader } from '../components'
-import { useFetch } from '../hooks/useFetch'
+import { useInfiniteScroll } from '../hooks/useInfiniteScroll'
 import type { Character } from '../types'
+import { API_CONFIG } from '../api'
 
 const Characters = () => {
-  const [data, isLoading] = useFetch<Character[]>('/data/characters.json')
+  const { data, isInitialLoading, isLoading, lasElementRef } =
+    useInfiniteScroll<Character>(API_CONFIG.ENDPOINTS.CHARACTERS)
 
-  if (isLoading) {
+  if (isInitialLoading) {
     return <Loader />
   }
 
   return (
     <div className='flex flex-wrap justify-center gap-5'>
-      {data.map((character) => (
-        <CharacterCardLayout key={character.id} characterData={character} />
+      {data.map((character, index) => (
+        <div
+          ref={index === data.length - 1 ? lasElementRef : undefined}
+          key={character.id}
+        >
+          <CharacterCardLayout characterData={character} />
+        </div>
       ))}
+      {isLoading && (
+        <div className='w-full relative py-6'>
+          <Loader />
+        </div>
+      )}
     </div>
   )
 }

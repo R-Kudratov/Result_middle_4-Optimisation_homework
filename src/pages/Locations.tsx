@@ -1,19 +1,31 @@
 import { LocationCardLayout, Loader } from '../components'
-import { useFetch } from '../hooks/useFetch'
+import { useInfiniteScroll } from '../hooks/useInfiniteScroll'
 import type { Location } from '../types'
+import { API_CONFIG } from '../api'
 
 const Locations = () => {
-  const [data, isLoading] = useFetch<Location[]>('/data/location.json')
+  const { data, isInitialLoading, isLoading, lasElementRef } =
+    useInfiniteScroll<Location>(API_CONFIG.ENDPOINTS.LOCATIONS)
 
-  if (isLoading) {
+  if (isInitialLoading) {
     return <Loader />
   }
 
   return (
     <div className='flex flex-wrap justify-center gap-5'>
-      {data.map((location) => (
-        <LocationCardLayout key={location.id} locationData={location} />
+      {data.map((location, index) => (
+        <div
+          ref={index === data.length - 1 ? lasElementRef : undefined}
+          key={location.id}
+        >
+          <LocationCardLayout locationData={location} />
+        </div>
       ))}
+      {isLoading && (
+        <div className='w-full relative py-6'>
+          <Loader />
+        </div>
+      )}
     </div>
   )
 }
