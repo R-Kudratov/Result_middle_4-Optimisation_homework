@@ -2,12 +2,13 @@ import { useParams } from 'react-router-dom'
 import { useFetch } from '../hooks/useFetch'
 import { BackButton, Loader } from '../components'
 import type { Character } from '../types'
+import { API_CONFIG } from '../api'
 
 const CharacterDetail = () => {
   const { id } = useParams<{ id: string }>()
-  const [characterList, isLoading] = useFetch<Character[]>('/data/characters.json')
-
-  const character = characterList.find((char) => char.id === parseInt(id || '0'))
+  const [character, isLoading] = useFetch<Character>(
+    `${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.CHARACTERS}/${id}`
+  )
 
   if (isLoading) return <Loader />
 
@@ -30,7 +31,7 @@ const CharacterDetail = () => {
               <p>Статус: {character.status}</p>
               <p>Вид: {character.species}</p>
               <p>Пол: {character.gender}</p>
-              {character.type && <p>Тип:{character.type}</p>}
+              {character.type && <p>Тип: {character.type}</p>}
             </div>
 
             <div className='border-t pt-6'>

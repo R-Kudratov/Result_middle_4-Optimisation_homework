@@ -3,12 +3,13 @@ import { useFetch } from '../hooks/useFetch'
 import { BackButton, Loader } from '../components'
 import { DetailTextCardLayout } from './components/DetailTextCardLayout'
 import type { Episode } from '../types'
+import { API_CONFIG } from '../api'
 
 const EpisodeDetail = () => {
   const { id } = useParams<{ id: string }>()
-  const [episodeList, isLoading] = useFetch<Episode[]>('/data/episode.json')
-
-  const episode = episodeList.find((ep) => ep.id === parseInt(id || '0'))
+  const [episode, isLoading] = useFetch<Episode>(
+    `${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.EPISODES}/${id}`
+  )
 
   if (isLoading) return <Loader />
 

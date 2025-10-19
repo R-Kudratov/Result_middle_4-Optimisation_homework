@@ -3,12 +3,13 @@ import { useFetch } from '../hooks/useFetch'
 import { BackButton, Loader } from '../components'
 import { DetailTextCardLayout } from './components/DetailTextCardLayout'
 import type { Location } from '../types'
+import { API_CONFIG } from '../api'
 
 const LocationDetail = () => {
   const { id } = useParams<{ id: string }>()
-  const [locationList, isLoading] = useFetch<Location[]>('/data/location.json')
-
-  const location = locationList.find((loc) => loc.id === parseInt(id || '0'))
+  const [location, isLoading] = useFetch<Location>(
+    `${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.LOCATIONS}/${id}`
+  )
 
   if (isLoading) return <Loader />
 
